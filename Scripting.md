@@ -27,7 +27,7 @@ function* dateTranslator(env, input, segment) {
     }
 }
 
-globalThis.qjsModules {
+globalThis.qjsModules = {
     date_translator: dateTranslator
 }
 ```
