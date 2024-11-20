@@ -45,10 +45,19 @@ globalThis.qjsModules = {
 
 随后通过 `yield` 关键词将其生成发出。
 
+除了使用 `Date` 对象，自 [`1f7a427`](https://github.com/WhiredPlanck/librime-quickjs/commit/1f7a4270cb9498bc9106ec78ec2ecf4013e4f5c2) 之后，你还可以从 `rime-qjs` 导入 `Datetime`，使用其 `format` 静态方法更灵活地取得格式化日期和/或时间。
+
+```javascript
+import { SimpleCandidate, Datetime } from `rime-qjs`
+...
+yield new SimpleCandidate("date", segment.start, segment.end, Datetime.format("YY-MM-dd HH:mm:ss"))
+...
+```
+
 #### 全局模式和模块模式
 quickjs 插件使用 [QuickJS](https://bellard.org/quickjs) 作为 JavsScript 运行时引擎，其支持 ES6 标准，因此可以使用 [`import`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/import) 从其他模块中导入类、函数或变量。
 
-上述示例中，我们通过 `import` 将 `SimpleCandidate` 构造函数从 `rime-qjs` 模块中导入。`rime-qjs` 是插件提供的模组，其中导出了 RIME 中各种类型的构造函及其需要的成员方法和属性。
+上述示例中，我们通过 `import` 将 `SimpleCandidate` 构造函数（和 `Datetime` 对象）从 `rime-qjs` 模块中导入。`rime-qjs` 是插件提供的模组，其中导出了 RIME 中各种类型的构造函及其需要的成员方法和属性。
 
 凡在脚本中使用静态 `import` 静态导入，将自动进入**模块模式**。如上示例，该模式下，所有实现的功能函数必须显式添加（“挂载”）到 `globalThis.qjsModules` 对象中才能生效，对应属性名遵循蛇形命名。
 
@@ -73,4 +82,4 @@ engine:
 其余三个功能组件的类名为：`qjs_processor`（处理器）、`qjs_segmentor`（分段器）和 `qjs_filter`（过滤器）。
 
 ### 部署生效
-之后，在 RIME 前端软件中进行“重新部署”，如无意外即可生效了。输入“date”，我们应该能看到第一个候选项形如“11/06/2024, 11:54:20 PM”。
+之后，在 RIME 前端软件中进行“重新部署”，如无意外即可生效了。输入“date”，我们应该能看到第一个候选项形如“11/06/2024, 11:54:20 PM”（使用 `Date`）或是“2024-11-06 11:54:20”（使用 `Datetime`）。
